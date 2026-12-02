@@ -24,7 +24,26 @@ export const strandPages = strands.map((strand, index) => ({
   progression: progressionNotes[index],
 }));
 
-interface CourseContent {
+export const catalogueFacets = {
+  sector: { schools: 'Schools', vet: 'Vocational education (VET)', university: 'Universities' },
+  role: {
+    educator: 'Educators and trainers',
+    leadership: 'Education and institutional leaders',
+    curriculum: 'Curriculum and learning design',
+    research: 'Researchers and research support',
+    governance: 'Policy, governance and assurance',
+    technology: 'IT and education technology',
+    support: 'Professional and learner support',
+  },
+  mode: { online: 'Online', 'face-to-face': 'Face-to-face', blended: 'Blended', 'to-be-confirmed': 'To be confirmed' },
+} as const;
+
+export type CourseFacets = {
+  [Key in keyof typeof catalogueFacets]: readonly (keyof (typeof catalogueFacets)[Key])[];
+};
+
+export interface CourseContent {
+  facets: CourseFacets;
   code: string;
   title: string;
   description: string;
@@ -43,6 +62,11 @@ interface CourseContent {
 const courseContent: CourseContent[] = [
   {
     "code": "AIL-101",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['educator', 'leadership', 'support'],
+      mode: ['online', 'face-to-face'],
+    },
     "title": "AI Literacy 101: Foundations for Educators",
     "description": "Build foundational AI literacy for education through safe first use, practical prompting and verification of AI outputs.",
     "overview": "A non-technical introduction to AI, generative AI and large language models for everyday education work.",
@@ -61,6 +85,11 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "AIL-201",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['educator'],
+      mode: ['blended'],
+    },
     "title": "Generative AI in the Classroom",
     "description": "Explore how educators can design learning materials, feedback and multimodal activities with generative AI.",
     "overview": "Move from isolated prompts to designing learning materials, feedback and activities that serve a teaching purpose.",
@@ -80,6 +109,11 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "AIL-301",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['leadership', 'curriculum'],
+      mode: ['online', 'face-to-face'],
+    },
     "title": "Curriculum Development for the AI Era",
     "description": "Explore curriculum redesign, assessment resilience and implementation planning for AI use in education.",
     "overview": "Redesign subjects and programmes so that AI use supports learning goals, inclusive practice and credible assessment.",
@@ -98,6 +132,11 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "AMS-101",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['educator', 'leadership', 'research', 'technology'],
+      mode: ['online', 'face-to-face'],
+    },
     "title": "Intro to Agentic AI in Learning Environments",
     "description": "Learn how AI agents use goals and tools, and where boundaries, escalation and human checkpoints fit in education workflows.",
     "overview": "Compare conversational AI with agents that use tools and act towards a goal within defined boundaries.",
@@ -116,6 +155,11 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "AMS-201",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['educator', 'technology'],
+      mode: ['online', 'face-to-face'],
+    },
     "title": "Building Multi-Agent Tutoring Systems",
     "description": "Explore how multi-agent tutoring systems coordinate roles, hand-offs and permissions, and how teams can evaluate the learner experience.",
     "overview": "Design a tutoring workflow in which agents collaborate in roles such as tutor, critic and resource finder.",
@@ -134,6 +178,11 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "AMS-301",
+    facets: {
+      sector: ['university'],
+      role: ['research'],
+      mode: ['online'],
+    },
     "title": "Research Automation with Multi-Agent Models",
     "description": "Explore supervised multi-agent research workflows for source discovery, synthesis, verification and provenance.",
     "overview": "Use supervised agent workflows for literature discovery and synthesis while retaining scholarly judgement and accountability.",
@@ -152,13 +201,18 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "GEP-101",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['leadership', 'governance'],
+      mode: ['online', 'face-to-face'],
+    },
     "title": "AI Governance for School and Education Leaders",
     "description": "Explore responsible AI adoption in education, including privacy, safety, governance roles and acceptable-use policy.",
     "overview": "Build a foundation for decisions about acceptable use, privacy, intellectual property, bias and duty of care.",
     "audience": "Principals, school executives, VET managers, deans, faculty leaders, board members and policy owners.",
     "prerequisites": "No formal prerequisite. Bring a current or proposed AI use case.",
     "duration": "1 day",
-    "delivery": "Online webinar or face-to-face leadership workshop",
+    "delivery": "Executive briefing by online webinar or face-to-face leadership workshop",
     "outcomes": "Identify risks, assign decision rights and escalation routes, and outline acceptable-use rules and communications.",
     "activities": "Triage use cases, map governance roles and draft an acceptable-use policy outline.",
     "evidence": "A governance checklist and policy outline with owners, review points and escalation triggers.",
@@ -170,6 +224,11 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "GEP-201",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['educator', 'curriculum', 'governance', 'support'],
+      mode: ['blended'],
+    },
     "title": "Ethical Frameworks for Educational AI",
     "description": "Apply ethical frameworks to educational AI and examine equity, accessibility, transparency and stakeholder impact.",
     "overview": "Apply ethical reasoning to decisions about educational tools, assessment, feedback and student agency.",
@@ -188,13 +247,18 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "GEP-301",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['governance', 'technology', 'leadership'],
+      mode: ['online', 'face-to-face'],
+    },
     "title": "Institutional AI Auditing and Compliance",
     "description": "Explore how education teams can scope AI audits, assess vendor risks and review controls, evidence and incidents.",
     "overview": "Plan an institutional review of AI use, vendors, records, controls and incident practices. The course covers educational practice and does not provide legal advice.",
     "audience": "Compliance and risk officers, registrars, procurement teams, legal counsel, senior IT staff and governance committees.",
     "prerequisites": "GEP-201 or equivalent risk and compliance experience.",
     "duration": "4 weeks, about 5 hours per week",
-    "delivery": "Online programme or face-to-face intensive",
+    "delivery": "Online programme or face-to-face compliance intensive",
     "outcomes": "Scope an audit, assess vendor and data risks, evaluate controls and report residual risks and corrective actions.",
     "activities": "Run a vendor-audit simulation, map controls, review evidence quality and prioritise remediation.",
     "evidence": "An audit protocol with scope, evidence requests, a sampling approach and reporting template.",
@@ -205,6 +269,11 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "OTD-101",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['educator', 'technology'],
+      mode: ['online', 'face-to-face'],
+    },
     "title": "AI Observability for Campus Systems",
     "description": "Learn the fundamentals of AI monitoring, logging, quality indicators and alerts for education systems.",
     "overview": "Understand how education teams monitor AI systems for reliability, cost, safety and user experience.",
@@ -223,6 +292,11 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "OTD-201",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['educator', 'technology'],
+      mode: ['online', 'face-to-face'],
+    },
     "title": "Performance Monitoring for Education Agents",
     "description": "Explore tracing, evaluation and performance monitoring for AI agents used in education workflows.",
     "overview": "Trace, evaluate and improve agent workflows used in learning platforms and education support services.",
@@ -241,6 +315,11 @@ const courseContent: CourseContent[] = [
   },
   {
     "code": "OTD-301",
+    facets: {
+      sector: ['schools', 'vet', 'university'],
+      role: ['technology', 'leadership'],
+      mode: ['to-be-confirmed'],
+    },
     "title": "Scaling and Optimising AI Infrastructure",
     "description": "Explore architecture, security boundaries, capacity, cost and resilience when planning institutional AI infrastructure.",
     "overview": "Plan secure, observable and cost-aware AI services for schools, vocational networks and universities.",
@@ -262,3 +341,5 @@ export const courses = strandPages.flatMap((strand) => pathways.map(({ title: le
   if (!content) throw new Error('Missing course content for ' + code);
   return { ...content, strand, level, href: '/course-catalogue/' + code.toLowerCase() + '/' };
 }));
+
+export type Course = (typeof courses)[number];

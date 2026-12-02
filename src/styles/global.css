@@ -85,6 +85,13 @@
   .jump-links { @apply flex flex-wrap gap-2; }
   .jump-links a { @apply rounded-sm border border-line px-3 py-2 font-semibold text-teal; }
   .catalogue-group { @apply my-12 scroll-mt-6; }
+  .catalogue-filters { @apply rounded-sm border border-line bg-mist p-4 sm:p-6; }
+  .catalogue-fields { @apply mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3; }
+  .catalogue-fields label { @apply grid min-w-0 gap-1 font-semibold; }
+  .catalogue-fields input, .catalogue-fields select { @apply min-h-12 w-full min-w-0 rounded-sm border border-muted bg-white px-3 py-2 font-normal; }
+  .catalogue-filters :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; }
+  .catalogue-filters button { cursor: pointer; }
+  [data-catalogue] [hidden] { display: none; }
   .faq-list { @apply mt-6 max-w-3xl divide-y divide-line border-y border-line; }
   .faq-list summary { @apply cursor-pointer py-4 text-lg font-semibold; }
   .faq-list p { @apply pb-4 text-muted; }

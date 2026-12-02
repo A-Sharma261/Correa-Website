@@ -1,0 +1,45 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Button from '../ui/Button.astro';
+import { courses, catalogueFacets, type Course } from '../../content/courses';
+import { feeGuidance } from '../../content/pages';
+
+interface Props { course: Course }
+const { course } = Astro.props;
+const related = course.progression.map((code) => {
+  const next = courses.find((item) => item.code === code);
+  if (!next) throw new Error('Unknown progression course ' + code);
+  return next;
+});
+---
+<SiteLayout title={course.title} description={course.description}>
+  <section class="page-hero"><div class="wrap">
+    <a class="back-link" href="/course-catalogue/">Course catalogue</a>
+    <p class="eyebrow">{course.level} · {course.code}</p><h1>{course.title}</h1><p class="intro">{course.overview}</p>
+  </div></section>
+  <div class="section wrap content-grid">
+    <div class="prose-stack">
+      <section><h2>Who is this course for?</h2><p>{course.audience}</p><p><strong>Education sectors</strong><br />{course.facets.sector.map((sector) => catalogueFacets.sector[sector]).join(", ")}</p></section>
+      <section><h2>Do I need prior experience?</h2><p><strong>Provisional prerequisite.</strong> {course.prerequisites}</p></section>
+      <section><h2>Learning outcomes</h2><p>{course.outcomes}</p></section>
+      <section><h2>What will I practise?</h2><p>{course.activities}</p></section>
+      <section><h2>Evidence of learning</h2><p>{course.evidence}</p></section>
+      <section><h2>Planned resources and tools</h2><p>{course.resources} Resource availability and tool requirements will be confirmed before delivery.</p></section>
+      <section><h2>Continue learning</h2>
+        {related.length ? <ul>{related.map((item) => <li><a class="text-link" href={item.href}>{item.code} · {item.title}</a></li>)}</ul> :
+          <a class="text-link" href="/institutional-solutions/">Explore institutional implementation coaching</a>}
+      </section>
+    </div>
+    <aside class="preview-card course-facts">
+      <h2>At a glance</h2>
+      <dl>
+        <dt>Strand</dt><dd><a class="underline underline-offset-4" href={course.strand.href}>{course.strand.title}</a></dd>
+        <dt>Duration</dt><dd>{course.duration} (provisional)</dd>
+        <dt>Format</dt><dd>{course.delivery} (provisional)</dd>
+        <dt>Fees</dt><dd><a class="underline underline-offset-4" href="/pricing-and-booking/">{feeGuidance}</a></dd>
+        <dt>Content review</dt><dd>Review date to be confirmed</dd>
+      </dl>
+      <Button href="/training-calendar/">View training calendar</Button>
+    </aside>
+  </div>
+</SiteLayout>

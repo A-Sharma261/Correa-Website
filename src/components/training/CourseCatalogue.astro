@@ -1,0 +1,112 @@
+---
+import Button from '../ui/Button.astro';
+import CourseGrid from './CourseGrid.astro';
+import { catalogueFacets, courses, strandPages } from '../../content/courses';
+import { pathways } from '../../content/training';
+
+const filters = [
+  { name: 'strand', label: 'Training strand', options: strandPages.map(({ slug, title }) => [slug, title]) },
+  { name: 'level', label: 'Level', options: pathways.map(({ title }) => [title, title]) },
+  { name: 'sector', label: 'Education sector', options: Object.entries(catalogueFacets.sector) },
+  { name: 'role', label: 'Professional role', options: Object.entries(catalogueFacets.role) },
+  { name: 'mode', label: 'Delivery mode', options: Object.entries(catalogueFacets.mode) },
+];
+---
+<div class="section wrap" data-catalogue>
+  <form class="catalogue-filters" role="search" aria-labelledby="course-filters-heading" hidden>
+    <h2 id="course-filters-heading">Find a course</h2>
+    <div class="catalogue-fields">
+      <label>Search courses
+        <input name="q" type="search" placeholder="Course title, code or keyword" />
+      </label>
+      {filters.map(({ name, label, options }) => (
+        <label>{label}
+          <select name={name}>
+            <option value="">Any</option>
+            {options.map(([value, text]) => <option value={value}>{text}</option>)}
+          </select>
+        </label>
+      ))}
+    </div>
+    <p class="mt-4 text-sm text-muted">Filters combine. Delivery modes are provisional.</p>
+    <button type="button" class="button button-outline mt-4" data-clear-filters>Clear all filters</button>
+  </form>
+  <p class="mt-5 font-semibold" data-result-count role="status" aria-atomic="true">{courses.length} courses found</p>
+  <div class="preview-card mt-4" data-no-results hidden>
+    <h2 class="text-2xl">No courses match</h2>
+    <p>Try a different course title, code or keyword, or remove a filter.</p>
+    <button type="button" class="button button-outline mt-4" data-clear-filters>Clear all filters</button>
+  </div>
+  <nav class="jump-links mt-6" aria-label="Browse courses by strand" data-course-navigation>
+    {strandPages.map((strand) => <a href={'#' + strand.slug}>{strand.title}</a>)}
+  </nav>
+  {strandPages.map((strand) => <section class="catalogue-group" id={strand.slug} data-course-group>
+    <h2>{strand.title}</h2>
+    <CourseGrid items={courses.filter((course) => course.strand.slug === strand.slug)} filterable />
+  </section>)}
+  <Button href="/training-calendar/" variant="outline">View training calendar</Button>
+</div>
+
+<script>
+  import { matchesCourse, searchTerms } from './catalogue-filter';
+
+  const catalogue = document.querySelector<HTMLElement>('[data-catalogue]');
+  const form = catalogue?.querySelector('form');
+  const searchInput = form?.querySelector<HTMLInputElement>('input[type="search"]');
+  const status = catalogue?.querySelector<HTMLElement>('[data-result-count]');
+  const empty = catalogue?.querySelector<HTMLElement>('[data-no-results]');
+  const navigation = catalogue?.querySelector<HTMLElement>('[data-course-navigation]');
+
+  if (catalogue && form && searchInput && status && empty && navigation) {
+    const resultGroups = Array.from(catalogue.querySelectorAll<HTMLElement>('[data-course-group]'), (section) => ({
+      section,
+      cards: Array.from(section.querySelectorAll<HTMLElement>('[data-course]'), (card) => {
+        const code = card.querySelector('[data-course-code]')?.textContent ?? '';
+        const title = card.querySelector('h3')?.textContent ?? '';
+        const description = card.querySelector('p')?.textContent ?? '';
+        const search = searchTerms([title, description, code, code.replaceAll('-', '')].join(' ')).join(' ');
+        return { card, search };
+      }),
+      link: Array.from(navigation.querySelectorAll('a')).find((link) => link.hash === '#' + section.id),
+    }));
+
+    const update = () => {
+      const filters = new FormData(form);
+      const terms = searchTerms(String(filters.get('q') ?? ''));
+      let count = 0;
+
+      for (const { section, cards, link } of resultGroups) {
+        let groupCount = 0;
+        for (const { card, search } of cards) {
+          const visible = matchesCourse(card.dataset, search, terms, filters);
+          card.hidden = !visible;
+          if (visible) groupCount++;
+        }
+        section.hidden = groupCount === 0;
+        if (link) link.hidden = section.hidden;
+        count += groupCount;
+      }
+
+      const message = count + (count === 1 ? ' course found' : ' courses found');
+      if (status.textContent !== message) status.textContent = message;
+      empty.hidden = count > 0;
+      navigation.hidden = count === 0;
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      update();
+    });
+    for (const button of catalogue.querySelectorAll('[data-clear-filters]')) {
+      button.addEventListener('click', () => {
+        form.reset();
+        searchInput.focus();
+        update();
+      });
+    }
+    window.addEventListener('pageshow', update);
+    update();
+    form.hidden = false;
+  }
+</script>
