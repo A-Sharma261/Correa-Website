@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #14283b;
+  --color-teal: #00665f;
+  --color-mint: #a6e2d4;
+  --color-paper: #ffffff;
+  --color-mist: #edf4f2;
+  --color-muted: #44586a;
+  --color-line: #ccdcd8;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  body { @apply bg-paper font-sans text-navy antialiased; }
+  main { min-height: 55vh; }
+  h1, h2 { @apply font-display font-normal tracking-tight; line-height: 1.06; }
+  h1 { font-size: clamp(2.75rem, 6.8vw, 5.75rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  h3 { @apply text-lg font-semibold; line-height: 1.25; }
+  p { line-height: 1.65; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .section { @apply py-12 md:py-20; }
+  .skip-link { @apply fixed left-4 top-4 z-30 -translate-y-32 rounded bg-paper px-4 py-3 focus:translate-y-0; }
+  .site-header { @apply relative z-10 border-b border-line bg-paper; }
+  .header-inner { @apply flex min-h-18 items-center justify-between gap-6; }
+  .wordmark { @apply inline-block font-display text-4xl font-bold tracking-tight; }
+  .wordmark span { @apply text-teal; }
+  .desktop-nav { @apply hidden flex-wrap items-center gap-x-6 gap-y-2 lg:flex; }
+  .desktop-nav a, .mobile-nav a { @apply py-3 text-sm font-semibold; }
+  nav a:hover, nav a[aria-current="page"] { @apply underline decoration-2 underline-offset-4; }
+  .mobile-nav { @apply lg:hidden; }
+  .mobile-nav summary { @apply cursor-pointer rounded border border-line px-4 py-2 font-semibold; }
+  .mobile-nav nav { @apply absolute inset-x-0 top-full flex flex-col border-b border-line bg-paper px-5 py-3 shadow-md; }
+
+  .hero, .page-hero, .tinted { @apply bg-mist; }
+  .hero { @apply py-12 md:py-20 lg:py-24; }
+  .hero-grid { @apply grid items-center gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16; }
+  .eyebrow { @apply mb-4 text-sm font-bold uppercase tracking-widest text-teal; }
+  .hero h1 em { @apply block font-normal text-teal; }
+  .hero-copy { @apply mt-6 max-w-xl text-lg text-muted; }
+  .hero-panel { @apply flex min-h-62 flex-col justify-between gap-7 border-t-4 border-mint bg-navy p-7 text-paper sm:p-9 lg:min-h-88; }
+  .hero-panel > p:first-child { @apply text-sm font-semibold tracking-wide text-mint; }
+  .mantra { @apply font-display; font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1.03; }
+  .mantra em { @apply text-mint; }
+  .actions { @apply mt-6 flex flex-wrap gap-3; }
+  .button { @apply inline-flex min-h-12 items-center justify-center rounded-sm border border-transparent bg-teal px-5 py-2 text-center font-semibold text-paper hover:bg-navy hover:underline; }
+  .button-outline { @apply border-current bg-transparent text-navy hover:bg-paper hover:underline; }
+  .page-hero { @apply py-12 md:py-16; }
+  .page-hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+  .intro { @apply mt-4 max-w-2xl text-muted; }
+  .card-grid { @apply mt-7 grid gap-4 sm:grid-cols-2; }
+  .columns-three { @apply md:grid-cols-3; }
+  .columns-four { @apply lg:grid-cols-4; }
+  .card { @apply border border-line border-t-2 border-t-teal bg-paper p-5 sm:p-6; }
+  .card p { @apply mt-3 text-muted; }
+  .text-link { @apply mt-6 inline-block font-semibold text-teal underline underline-offset-4 hover:text-navy; }
+  .split { @apply grid items-start gap-8 md:grid-cols-2 md:gap-14; }
+  .split .button { @apply mt-5; }
+  .split .actions .button { @apply mt-0; }
+  .institution { @apply bg-navy text-paper; }
+  .institution .intro, .site-footer p { @apply text-mist; }
+  .institution .button { @apply bg-mint text-navy hover:bg-paper; }
+  .institution .button-outline { @apply bg-transparent text-paper hover:bg-paper hover:text-navy; }
+  .notice { @apply max-w-2xl border-l-4 border-teal bg-mist p-6; }
+  .notice .eyebrow { @apply mb-2; }
+
+  .site-footer { @apply border-t border-line bg-paper py-12; }
+  .footer-grid { @apply grid gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr]; }
+  .site-footer p { @apply mt-2 text-muted; }
+  .site-footer h2 { @apply mb-3 font-sans text-base font-bold tracking-normal; }
+  .site-footer ul { @apply grid gap-1; }
+  .site-footer nav a { @apply inline-block py-1 text-sm text-muted; }
+}

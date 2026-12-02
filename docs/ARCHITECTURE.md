@@ -1,0 +1,18 @@
+# Architecture
+
+The site is a modular monolith using Astro, strict TypeScript, Tailwind CSS through its Vite plugin, npm, Git and the official Astro Cloudflare Workers adapter. It uses Astro components and native disclosure for mobile navigation.
+
+| Location | Responsibility |
+| --- | --- |
+| `src/pages/` | Static homepage and generated public shell routes |
+| `src/layouts/` | Document metadata and shared page structure |
+| `src/components/site/` | Header and footer |
+| `src/components/ui/` | Shared action links and cards |
+| `src/components/training/` | Training content presentation |
+| `src/content/` | Typed page copy, navigation and training content |
+| `src/styles/` | Tailwind theme tokens and shared styles |
+| `docs/` | Project scope, architecture and progress |
+
+Public pages are prerendered. Future on-demand endpoints can live in `src/pages/api/` and explicitly opt out of prerendering. Add shared server logic, types and utilities when there are actual callers. Wrangler defines the Worker name and compatibility date. The adapter generates build output configuration and the session KV binding is disabled.
+
+The foundation has no backend integrations or data-entry forms. Environment files and local Worker state are Git-ignored. Future live environments and credentials require separate configuration and approval.

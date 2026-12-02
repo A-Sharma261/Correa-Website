@@ -1,0 +1,29 @@
+---
+import { pages } from '../../content/pages';
+const current = Astro.url.pathname;
+const groups = [
+  { title: 'Professional learning', slugs: ['training-strands', 'course-catalogue', 'institutional-solutions', 'pricing-and-booking'] },
+  { title: 'Correa', slugs: ['about', 'resources', 'faqs', 'contact', 'learner-area'] },
+  { title: 'Site information', slugs: ['privacy-policy', 'terms-and-conditions', 'accessibility'] },
+];
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="wordmark" href="/" aria-label="Correa home">Correa<span aria-hidden="true">.</span></a>
+      <p>Learn. Apply. Lead.</p>
+    </div>
+    {groups.map(({ title, slugs }) => (
+      <nav aria-label={title}>
+        <h2>{title}</h2>
+        <ul>
+          {slugs.map((slug) => {
+            const page = pages.find((item) => item.slug === slug);
+            const href = `/${slug}/`;
+            return <li><a href={href} aria-current={current === href ? 'page' : undefined}>{page?.title}</a></li>;
+          })}
+        </ul>
+      </nav>
+    ))}
+  </div>
+</footer>

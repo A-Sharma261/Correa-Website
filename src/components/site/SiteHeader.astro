@@ -1,0 +1,19 @@
+---
+import { primaryLinks } from '../../content/pages';
+const links = [...primaryLinks, { href: '/learner-area/', label: 'Learner Area' }];
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="Correa home">Correa<span aria-hidden="true">.</span></a>
+    <nav aria-label="Primary" class="desktop-nav">
+      {links.map(({ href, label }) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <details class="mobile-nav">
+      <summary>Menu</summary>
+      <nav aria-label="Primary">
+        {links.map(({ href, label }) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>

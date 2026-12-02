@@ -1,0 +1,11 @@
+---
+import Card from '../ui/Card.astro';
+interface Props {
+  items: { title: string; description: string }[];
+  columns?: 'two' | 'three' | 'four';
+}
+const { items, columns = 'three' } = Astro.props;
+---
+<div class:list={['card-grid', `columns-${columns}`]}>
+  {items.map((item) => <Card {...item} />)}
+</div>

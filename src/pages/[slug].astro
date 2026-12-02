@@ -1,0 +1,46 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Button from '../components/ui/Button.astro';
+import TrainingGrid from '../components/training/TrainingGrid.astro';
+import { pages } from '../content/pages';
+import { pathways, sectors, strands } from '../content/training';
+
+export function getStaticPaths() {
+  return pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<SiteLayout title={page.title} description={page.description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>{page.title}</h1>
+      <p class="intro">{page.description}</p>
+    </div>
+  </section>
+  {page.pending && (
+    <div class="wrap section">
+      <aside class="notice" aria-label="Phase 1 placeholder">
+        <p class="eyebrow">Phase 1 placeholder</p>
+        <p>{page.pending}</p>
+      </aside>
+    </div>
+  )}
+  {['training-strands', 'course-catalogue'].includes(page.slug) && (
+    <section class="wrap section">
+      <h2>Explore by training strand</h2>
+      <TrainingGrid items={strands} columns="four" />
+      <h2 class="mt-10">Learning pathways</h2>
+      <TrainingGrid items={pathways} />
+    </section>
+  )}
+  {page.slug === 'institutional-solutions' && (
+    <section class="wrap section">
+      <h2>Education sectors</h2>
+      <TrainingGrid items={sectors} />
+      <div class="actions">
+        <Button href="/contact/">Institutional enquiry information</Button>
+        <Button href="/pricing-and-booking/" variant="outline">Discovery call information</Button>
+      </div>
+    </section>
+  )}
+</SiteLayout>

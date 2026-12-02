@@ -1,0 +1,75 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Button from '../components/ui/Button.astro';
+import TrainingGrid from '../components/training/TrainingGrid.astro';
+import { pathways, sectors, strands } from '../content/training';
+---
+<SiteLayout title="Practical AI capability for education" description="Australian AI education and professional learning for schools, vocational education providers and universities.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Australian AI professional learning</p>
+        <h1>Practical AI capability <em>for education.</em></h1>
+        <p class="hero-copy">Courses, workshops and coaching for education professionals and institutions, delivered online and in person.</p>
+        <div class="actions">
+          <Button href="/course-catalogue/">Explore courses</Button>
+          <Button href="/institutional-solutions/" variant="outline">Institutional training</Button>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <p>Professional learning with Correa</p>
+        <p class="mantra">Learn.<br />Apply.<br /><em>Lead.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Who we work with</h2>
+    <TrainingGrid items={sectors} />
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap">
+      <h2>Four training strands</h2>
+      <p class="intro">Explore AI from everyday practice to institutional governance and technical systems.</p>
+      <TrainingGrid items={strands} columns="four" />
+      <a class="text-link" href="/training-strands/">Explore the training strands</a>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Learning pathways</h2>
+    <p class="intro">Each training strand offers three levels so you can start at the level that fits your experience.</p>
+    <TrainingGrid items={pathways} />
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap split">
+      <div>
+        <h2>Course catalogue preview</h2>
+        <p class="intro">The catalogue will organise courses by training strand and level. Individual course listings, dates and enrolment details are pending.</p>
+        <Button href="/course-catalogue/">View catalogue preview</Button>
+      </div>
+      <div>
+        <h2>Online and in person</h2>
+        <p class="intro">Correa delivers courses, workshops and coaching online and in person. Delivery details for individual courses will appear in the catalogue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section institution">
+    <div class="wrap split">
+      <div>
+        <h2>Institutional training</h2>
+        <p class="intro">Workshops, coaching and professional learning for teams across schools, vocational education providers and universities.</p>
+      </div>
+      <div>
+        <p class="intro">Enquiry submission and discovery call booking are pending.</p>
+        <div class="actions">
+          <Button href="/contact/">Institutional enquiries</Button>
+          <Button href="/pricing-and-booking/" variant="outline">Discovery call information</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

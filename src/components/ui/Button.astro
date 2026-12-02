@@ -1,0 +1,8 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'outline';
+}
+const { href, variant = 'primary' } = Astro.props;
+---
+<a class:list={['button', variant === 'outline' && 'button-outline']} href={href}><slot /></a>
