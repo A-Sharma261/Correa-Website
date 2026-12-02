@@ -1,0 +1,13 @@
+---
+import type { courses } from '../../content/prototype';
+interface Props { items: typeof courses }
+const { items } = Astro.props;
+---
+<div class="preview-grid">
+  {items.map((course) => <article class="preview-card course-card">
+    <div class="course-meta"><span>{course.level}</span><span>{course.code}</span></div>
+    <h3>{course.title}</h3>
+    <p>Example: {course.duration} · {course.delivery}</p>
+    <a class="text-link" href={course.href} aria-label={'View sample course ' + course.code}>View course</a>
+  </article>)}
+</div>

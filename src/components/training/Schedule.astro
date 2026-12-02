@@ -1,0 +1,11 @@
+---
+import { courses } from '../../content/prototype';
+const schedule = [courses[0], courses[3], courses[6]];
+---
+<ul class="schedule">
+  {schedule.map((course, index) => <li>
+    <div class="date-tile"><strong>{[12, 19, 26][index]}</strong><span>Sample May</span></div>
+    <div><p class="eyebrow">{course.level}</p><h3><a href={course.href}>{course.title}</a></h3></div>
+    <p>{course.delivery}</p>
+  </li>)}
+</ul>

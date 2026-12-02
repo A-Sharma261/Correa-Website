@@ -15,10 +15,12 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
     <title>{title} | Correa</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="prototype-banner"><p class="wrap">Design prototype · Placeholder copy and sample information</p></div>
     <SiteHeader />
     <main id="main" tabindex="-1"><slot /></main>
     <SiteFooter />

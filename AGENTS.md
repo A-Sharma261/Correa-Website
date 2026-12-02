@@ -25,6 +25,8 @@ Do not change the approved technology stack without explicit approval.
 - Keep presentation, business logic, data and external integrations appropriately separated.
 - Use reusable components instead of duplicating code.
 - Prefer static rendering where possible and server-side rendering where required.
+- Prefer Astro-rendered HTML, Tailwind CSS and native browser controls for frontend work. Add client-side scripting only when a required interaction needs it or when it substantially reduces implementation or maintenance effort. Keep it small and local, and document the reason for introducing it.
+- Prefer Astro-rendered HTML, Tailwind CSS and native browser controls for frontend work. Add client-side scripting only when a required interaction needs it or when it substantially reduces implementation or maintenance effort. Keep it small and local, and document the reason for introducing it.
 - Avoid premature abstraction and unnecessary dependencies.
 - Do not implement future functionality before it is requested.
 - Preserve compatibility with the Cloudflare Workers runtime.
