@@ -4,15 +4,16 @@ import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
 import CourseGrid from '../components/training/CourseGrid.astro';
 import { sectors, pathways } from '../content/training';
-import { courses, strandPages, sample, sampleLong } from '../content/prototype';
+import { courses, strandPages } from '../content/courses';
+import { dateStatus, delivery, services } from '../content/pages';
 ---
-<SiteLayout title="Practical AI capability for education" description="Visual prototype for Correa professional learning.">
+<SiteLayout title="Practical AI Capability for Education" description="Explore practical AI professional learning for schools, vocational education and universities, with online training worldwide and face-to-face delivery across Australia.">
   <section class="visual-hero">
     <div class="wrap visual-hero-grid">
       <div>
         <p class="eyebrow">Learn. Apply. Lead.</p>
         <h1>Practical AI capability <em>for education.</em></h1>
-        <p class="hero-copy">{sample}</p>
+        <p class="hero-copy">AI professional learning for schools, vocational education providers and universities. Join online from anywhere in the world or train face to face across Australia.</p>
         <div class="actions">
           <Button href="/course-catalogue/">Explore courses</Button>
           <Button href="/institutional-solutions/" variant="outline">Institutional training</Button>
@@ -26,32 +27,37 @@ import { courses, strandPages, sample, sampleLong } from '../content/prototype';
   </section>
   <section class="section wrap">
     <p class="eyebrow">Who it’s for</p><h2>Professional learning by sector</h2>
-    <div class="preview-grid">{sectors.map(({ title }) => <Card title={title} description={sample} href="/institutional-solutions/" linkText="Explore institutional training" />)}</div>
+    <div class="preview-grid">{sectors.map(({ title, description }) => <Card title={title} description={description} href="/institutional-solutions/" linkText="Explore institutional training" />)}</div>
+  </section>
+  <section class="section wrap delivery">
+    <h2>What Correa does</h2>
+    <div class="preview-grid">{services.map((service) => <Card {...service} />)}</div>
   </section>
   <section class="section tinted">
     <div class="wrap">
       <h2>Four training strands</h2>
-      <div class="preview-grid strands-grid">{strandPages.map(({ title, href }) => <Card title={title} href={href} description={sample} linkText="Explore strand" />)}</div>
+      <div class="preview-grid strands-grid">{strandPages.map(({ title, href, description }) => <Card title={title} href={href} description={description} linkText="Explore strand" />)}</div>
     </div>
   </section>
   <section class="section wrap">
     <h2>Learning pathways</h2>
-    <ol class="pathway">{pathways.map(({ title }) => <li><h3>{title}</h3><p>{sample}</p></li>)}</ol>
+    <ol class="pathway">{pathways.map(({ title, description }) => <li><h3>{title}</h3><p>{description}</p></li>)}</ol>
   </section>
   <section class="section tinted">
     <div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow">Sample catalogue</p><h2>Featured courses</h2></div><Button href="/course-catalogue/" variant="outline">View catalogue</Button></div>
+      <div class="section-heading"><h2>Featured courses</h2><Button href="/course-catalogue/" variant="outline">View catalogue</Button></div>
       <CourseGrid items={[courses[0], courses[4], courses[8]]} />
-      <a class="text-link" href="/training-calendar/">View sample training calendar</a>
+      <p class="intro">{dateStatus}</p>
+      <a class="text-link" href="/training-calendar/">View training calendar</a>
     </div>
   </section>
   <section class="section wrap split photo-section">
     <img src="/images/planning.jpg" alt="Colleagues looking at notes together" width="1000" height="562" loading="lazy" />
-    <div><p class="eyebrow">Institutional solutions</p><h2>Training for education teams</h2><p class="intro">{sampleLong}</p>
-      <div class="actions"><Button href="/contact/">Institutional enquiries</Button><Button href="/pricing-and-booking/" variant="outline">Discovery call preview</Button></div>
+    <div><p class="eyebrow">Institutional solutions</p><h2>Training for education teams</h2><p class="intro">Correa tailors workshops, executive briefings and implementation coaching to your team’s roles, priorities and AI experience.</p>
+      <div class="actions"><Button href="/contact/">View enquiry information</Button><Button href="/pricing-and-booking/#introductory-calls" variant="outline">Introductory call information</Button></div>
     </div>
   </section>
   <section class="section wrap delivery"><h2>Online and in person</h2>
-    <div class="preview-grid columns-two">{['Online learning', 'In-person workshops'].map((title) => <Card title={title} description={sample} />)}</div>
+    <div class="preview-grid columns-two">{delivery.map((format) => <Card {...format} />)}</div>
   </section>
 </SiteLayout>

@@ -47,7 +47,7 @@ Do not change the approved technology stack without explicit approval.
 - Professional, academic, modern and approachable.
 - Responsive across desktop, tablet and mobile.
 - Consistent typography, spacing and reusable design components.
-- Accessible according to WCAG 2.1 AA requirements.
+- Use WCAG 2.2 Level AA as the proposed accessibility implementation target.
 - Avoid unnecessary animations, excessive gradients, novelty AI imagery and visual clutter.
 - Prioritise clarity, readability and usability.
 - Keep branding configurable because final brand assets have not been approved.

@@ -1,6 +1,6 @@
 # Correa website
 
-The current Correa.com.au site is a 30-page visual prototype for an Australian AI education and professional learning provider. It includes a sample training calendar, four strand detail pages and twelve sample course pages.
+The current Correa.com.au site is a 30-page, unindexed content preview for an Australian AI education and professional learning provider. It includes a training calendar status page, four strand detail pages and twelve course pages.
 
 ## Local development
 
@@ -25,7 +25,7 @@ Run the production build before starting preview. Preview runs locally using the
 
 Edit page and training copy in `src/content/`. Adjust the provisional palette and typography in `src/styles/global.css`. The lockfile records the installed dependency versions. Review and verify dependency changes before updating it.
 
-The prototype uses placeholder copy, sample course records and illustrative dates. Pricing, bookings, enquiries, learner access, and approved resource and policy content are pending. No live service is connected.
+Course descriptions are based on the supplied requirements draft and revised copy deck. Durations, prerequisites, course formats and review dates are provisional. Session dates, prices, enquiry and booking channels, learner access, downloadable resources and formal policies are pending.
 
 Stock photos are by fauxels on Pexels. See [workshop photo](https://www.pexels.com/photo/photo-of-people-looking-at-each-other-3184300/), [planning photo](https://www.pexels.com/photo/people-discuss-about-graphs-and-rates-3184292/) and the [Pexels licence](https://www.pexels.com/license/).
 

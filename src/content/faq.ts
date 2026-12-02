@@ -1,0 +1,10 @@
+export const faqs = [
+  { question: 'Which level should I start at?', answer: 'Choose Beginner for foundations, Intermediate if you already use AI and want to apply it to your work, or Advanced if you need to lead curriculum, governance or systems decisions. Check the proposed prerequisites on the course page.', href: '/training-strands/', linkText: 'Compare learning pathways' },
+  { question: 'Can I attend online from outside Australia?', answer: 'Yes. Correa offers online training worldwide and face-to-face training across Australia. Check the proposed format for your chosen course.', href: '/course-catalogue/', linkText: 'Browse course formats' },
+  { question: 'When is the next session?', answer: 'Upcoming dates to be announced. Session times and availability are still being confirmed.', href: '/training-calendar/', linkText: 'Check the training calendar' },
+  { question: 'How much does a course cost?', answer: 'Course fees are still being confirmed. The fees page will show how to enquire once the contact channel is available.', href: '/pricing-and-booking/', linkText: 'View fees and booking information' },
+  { question: 'Can I book an introductory call?', answer: 'Online booking for introductory calls is being set up.', href: '/pricing-and-booking/#introductory-calls', linkText: 'Check introductory call status' },
+  { question: 'Can Correa tailor training for our team?', answer: 'Yes. Correa can shape workshops, briefings and coaching around your sector, participants, capability goals and preferred delivery mode.', href: '/institutional-solutions/', linkText: 'Explore institutional solutions' },
+  { question: 'How can I request an accessibility adjustment?', answer: 'The contact channel for learning adjustments is being set up. Check the accessibility page for its status.', href: '/accessibility/', linkText: 'View accessibility information' },
+  { question: 'Where will I find course materials?', answer: 'Course materials and session links are planned for the Learner Area. Access is still being set up.', href: '/learner-area/', linkText: 'Check learner access' },
+];

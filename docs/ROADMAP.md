@@ -4,7 +4,7 @@
 
 The homepage, navigation, shared components, twelve public shell pages and local Astro/Cloudflare configuration are in place. Catalogue and booking destinations describe their current availability.
 
-The visual prototype expands the shell with four strand detail pages, twelve sample course detail pages and an illustrative training calendar. Existing pages use placeholder copy and layouts for review. Live workflows remain in future phases.
+The visual prototype expanded the shell to 30 pages. The content review pass replaces mock copy with working course and service content, founder bios and accurate status information. The site remains unindexed while content approval, contact details, accessibility review and live workflows are pending.
 
 ## Future phases
 

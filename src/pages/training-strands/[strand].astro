@@ -1,13 +1,19 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import CourseGrid from '../../components/training/CourseGrid.astro';
-import { strandPages, courses, sampleLong } from '../../content/prototype';
+import { strandPages, courses } from '../../content/courses';
+
 export function getStaticPaths() {
   return strandPages.map((strand) => ({ params: { strand: strand.slug }, props: { strand } }));
 }
 const { strand } = Astro.props;
 ---
-<SiteLayout title={strand.title} description="Sample training strand page">
-  <section class="page-hero"><div class="wrap"><a class="back-link" href="/training-strands/">All training strands</a><h1>{strand.title}</h1><p class="intro">{sampleLong}</p></div></section>
-  <section class="section wrap"><h2>Courses in this strand</h2><CourseGrid items={courses.filter((course) => course.strand.slug === strand.slug)} /></section>
+<SiteLayout title={strand.title} description={strand.metaDescription}>
+  <section class="page-hero"><div class="wrap">
+    <a class="back-link" href="/training-strands/">All training strands</a>
+    <h1>{strand.title}</h1><p class="intro">{strand.description}</p>
+  </div></section>
+  <section class="section wrap"><h2>Courses in this strand</h2><p class="intro">{strand.progression}</p>
+    <CourseGrid items={courses.filter((course) => course.strand.slug === strand.slug)} />
+  </section>
 </SiteLayout>

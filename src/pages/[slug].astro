@@ -3,76 +3,131 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
 import CourseGrid from '../components/training/CourseGrid.astro';
-import Schedule from '../components/training/Schedule.astro';
-import { pages } from '../content/pages';
-import { courses, strandPages, sample, sampleLong } from '../content/prototype';
+import { courses, strandPages } from '../content/courses';
+import { faqs } from '../content/faq';
+import { dateStatus, feeGuidance, pages, services } from '../content/pages';
+import { pathways } from '../content/training';
 
 export function getStaticPaths() {
   return pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
 }
 const { page } = Astro.props;
-const { slug, sections = [] } = page;
-const legal = ['privacy-policy', 'terms-and-conditions', 'accessibility'].includes(slug);
+const { slug } = page;
 ---
-<SiteLayout title={page.title} description={'Visual prototype for ' + page.title}>
-  <section class="page-hero">
-    <div class="wrap">
-      <a class="back-link" href="/">Home</a>
-      <h1>{page.title}</h1>
-      <p class="intro">{sampleLong}</p>
+<SiteLayout title={page.seoTitle} description={page.description}>
+  <section class="page-hero"><div class="wrap">
+    <a class="back-link" href="/">Home</a>
+    <h1>{page.title}</h1><p class="intro">{page.intro}</p>
+  </div></section>
+  {slug === 'about' && (
+    <div class="section wrap prose-stack">
+      <section><h2>Our founders</h2>
+        <div class="preview-grid columns-two">
+          <Card title="Dr Raju Varanasi" description="Dr Varanasi brings experience in education leadership, data and digital transformation. That experience informs how Correa helps institutions identify priorities, build staff capability and guide AI adoption." />
+          <Card title="Dr Neetu Sharma" description="Dr Sharma brings 25 years in academia, a PhD in marketing, applied AI experience and a background in small business consulting. She connects teaching and research with practical applications of AI." />
+        </div>
+      </section>
+      <section><h2>What Correa does</h2><div class="preview-grid">{services.map((service) => <Card {...service} />)}</div></section>
+      <Button href="/institutional-solutions/">Explore institutional solutions</Button>
     </div>
-  </section>
+  )}
   {slug === 'training-strands' && (
-    <section class="section wrap"><h2>Explore the strands</h2>
-      <div class="preview-grid strands-grid">{strandPages.map((strand) => <Card title={strand.title} href={strand.href} description={sample} linkText="Explore strand" />)}</div>
-    </section>
+    <div class="section wrap prose-stack">
+      <section><h2>Explore the strands</h2>
+        <div class="preview-grid strands-grid">{strandPages.map((strand) => <Card title={strand.title} href={strand.href} description={strand.description} linkText="Explore strand" />)}</div>
+      </section>
+      <section><h2>Which level should I start at?</h2>
+        <ol class="pathway">{pathways.map(({ title, description }) => <li><h3>{title}</h3><p>{description}</p></li>)}</ol>
+      </section>
+    </div>
   )}
   {slug === 'course-catalogue' && (
     <div class="section wrap">
-      <nav class="jump-links" aria-label="Browse sample courses by strand">
+      <nav class="jump-links" aria-label="Browse courses by strand">
         {strandPages.map((strand) => <a href={'#' + strand.slug}>{strand.title}</a>)}
       </nav>
       {strandPages.map((strand) => <section class="catalogue-group" id={strand.slug}>
         <h2>{strand.title}</h2><CourseGrid items={courses.filter((course) => course.strand.slug === strand.slug)} />
       </section>)}
-      <Button href="/training-calendar/" variant="outline">View sample training calendar</Button>
+      <Button href="/training-calendar/" variant="outline">View training calendar</Button>
     </div>
   )}
   {slug === 'training-calendar' && (
-    <section class="section wrap"><h2>Sample upcoming sessions</h2><p class="intro">Illustrative schedule. Dates and availability are placeholders.</p><Schedule /><Button href="/pricing-and-booking/" variant="outline">Pricing and booking preview</Button></section>
+    <section class="section wrap"><h2>{dateStatus}</h2><p class="intro">Check individual course pages for proposed duration and delivery format. Session times and availability will be listed here once confirmed.</p>
+      <div class="actions"><Button href="/course-catalogue/">Browse courses</Button><Button href="/pricing-and-booking/" variant="outline">Fees and booking information</Button></div>
+    </section>
   )}
   {slug === 'pricing-and-booking' && (
-    <section class="section wrap"><h2>Booking options</h2>
+    <section class="section wrap"><h2>Fees and booking options</h2>
       <div class="preview-grid">
-        <Card title="Individual courses" description={sample} label="Price to be confirmed" href="/training-calendar/" linkText="View sample sessions" />
-        <Card title="Institutional training" description={sample} label="Example enquiry" href="/contact/" linkText="See enquiry preview" />
-        <Card title="Discovery call" description={sample} label="Scheduling preview" />
+        <Card title="Individual courses" description="Course fees are being confirmed. Check the training calendar for the status of upcoming sessions." label={feeGuidance} href="/training-calendar/" linkText="View training calendar" />
+        <Card title="Institutional training" description="Scope and delivery depend on your team’s learning goals, cohort size and preferred format." label={feeGuidance} href="/contact/" linkText="View enquiry information" />
+        <div id="introductory-calls"><Card title="Introductory calls" description="Online booking for introductory calls is being set up. A booking link will appear here once it is available." /></div>
       </div>
     </section>
   )}
   {slug === 'contact' && (
     <section class="section wrap content-grid">
-      <div><h2>Institutional enquiry preview</h2><p class="intro">Example fields for layout review. This preview collects no information.</p>
-        <dl class="field-preview">{['Full name', 'Organisation', 'Role', 'Work email', 'Delivery preference', 'Cohort size', 'Training strand', 'Timeframe', 'Enquiry type', 'Privacy consent'].map((field) => <div><dt>{field}</dt><dd>Placeholder</dd></div>)}</dl>
+      <div class="prose-stack"><h2>What should I include in an enquiry?</h2>
+        <p>For a course enquiry, note the course code and what you’d like to ask. For institutional training, include:</p>
+        <ul class="list-disc space-y-2 pl-6">
+          <li>Your organisation, sector and role</li><li>The goals you want your team to achieve</li>
+          <li>Approximate cohort size and existing AI experience</li><li>Preferred delivery format and timeframe</li>
+        </ul>
+        <Button href="/institutional-solutions/">Explore institutional solutions</Button>
       </div>
-      <aside class="preview-card"><h2>Contact details</h2><p>Email and phone placeholders</p><a class="text-link" href="/institutional-solutions/">Institutional solutions</a></aside>
+      <aside class="preview-card"><h2>Contact status</h2><p>Enquiry submission, a business email address and a phone number are pending.</p><a class="text-link" href="/pricing-and-booking/#introductory-calls">Check introductory call status</a></aside>
     </section>
   )}
   {slug === 'faqs' && (
-    <section class="section wrap"><h2>Sample questions</h2><div class="faq-list">
-      {sections.map((question) => <details><summary>{question}</summary><p>{sample}</p></details>)}
-    </div></section>
+    <section class="section wrap"><h2>Common questions</h2><div class="faq-list">
+      {faqs.map(({ question, answer, href, linkText }) => <details><summary>{question}</summary><p>{answer} <a class="back-link mb-0" href={href}>{linkText}</a></p></details>)}
+    </div><div class="actions"><Button href="/training-strands/">Compare training levels</Button></div></section>
   )}
-  {legal && (
-    <div class="section wrap prose-stack"><p class="notice">Placeholder for approved {page.title.toLowerCase()} content.</p>
-      {sections.map((title) => <section><h2>{title}</h2><p>{sampleLong}</p></section>)}
+  {slug === 'institutional-solutions' && (
+    <div class="section wrap prose-stack">
+      <section class="split photo-section">
+        <img src="/images/planning.jpg" alt="Colleagues reviewing notes together" width="1000" height="562" />
+        <div><h2>Can Correa tailor training for our team?</h2><p>Yes. Correa can shape training around your team’s experience, priorities and delivery needs. This can include role-specific workshops, executive briefings and implementation coaching.</p>
+          <div class="actions"><Button href="/contact/">View enquiry information</Button></div>
+        </div>
+      </section>
+      <section><h2>How an engagement can work</h2><div class="preview-grid">
+        <Card title="Needs analysis" description="Identify priority roles, current capability, practical use cases and the safeguards your institution needs." />
+        <Card title="Tailored learning" description="Plan workshops, technical labs or executive briefings around the work your team needs to do." />
+        <Card title="Implementation support" description="Use coaching, research, consulting or product development to explore options and support implementation." />
+      </div></section>
     </div>
   )}
-  {['about', 'resources', 'institutional-solutions', 'learner-area'].includes(slug) && (
-    <section class="section wrap">
-      {slug === 'institutional-solutions' && <div class="split photo-section"><img src="/images/planning.jpg" alt="Colleagues reviewing notes together" width="1000" height="562" /><div><h2>Example institutional programme</h2><p class="intro">{sampleLong}</p><div class="actions"><Button href="/contact/">Enquiry preview</Button></div></div></div>}
-      <h2 class:list={[slug === 'institutional-solutions' && 'mt-12']}>{slug === 'learner-area' ? 'Sample learner dashboard' : slug === 'resources' ? 'Sample resource library' : 'Programme overview'}</h2>
-      <div class="preview-grid">{sections.map((title) => <Card title={title} description={sample} />)}</div>
-    </section>
+  {slug === 'resources' && (
+    <section class="section wrap"><h2>Guides for getting started</h2><div class="preview-grid">
+      <Card title="Choose a course" description="Start with the outcome you need: confidence using AI, better classroom materials, stronger governance or more reliable systems. Check the audience and proposed prerequisites before choosing a level." href="/training-strands/" linkText="Compare learning pathways" />
+      <Card title="Discuss responsible use" description="Choose a use case and ask what information the tool needs, who checks its output, and what should happen if the result is wrong." href="/training-strands/governance-and-ethics/" linkText="Explore AI governance" />
+      <Card title="Plan training for a team" description="Identify the roles involved, what they already know and what they should be able to do after training. Use that information to decide whether a workshop, briefing or coaching programme fits." href="/institutional-solutions/" linkText="Explore institutional training" />
+    </div></section>
+  )}
+  {slug === 'learner-area' && (
+    <section class="section wrap prose-stack"><h2>Where will I find course materials?</h2><p>Once learner access is available, this area is intended to provide course materials, session information and learning support.</p><Button href="/course-catalogue/">Browse courses</Button></section>
+  )}
+  {slug === 'privacy-policy' && (
+    <div class="section wrap prose-stack">
+      <section><h2>Data handling in this preview</h2><p>The site has no enquiry form, booking tool, learner sign-in or site analytics integration. The hosting service may process technical information needed to deliver the pages.</p></section>
+      <section><h2>Decisions before publication</h2><p>Correa needs to confirm what the forms and booking tools collect, who provides those services, any analytics and consent requirements, retention periods and the privacy contact channel.</p></section>
+      <Button href="/contact/">View contact status</Button>
+    </div>
+  )}
+  {slug === 'terms-and-conditions' && (
+    <div class="section wrap prose-stack">
+      <section><h2>Using the preview</h2><p>Visitors can review course and service information. Enrolment, payment and booking are currently unavailable, and course logistics are provisional.</p></section>
+      <section><h2>Terms awaiting approval</h2><p>Correa is preparing terms for enrolment, fees, cancellations, transfers, refunds, online access and use of course materials.</p></section>
+      <Button href="/pricing-and-booking/">View booking status</Button>
+    </div>
+  )}
+  {slug === 'accessibility' && (
+    <div class="section wrap prose-stack">
+      <section><h2>Checks completed</h2><p>Automated build checks have verified that pages generate and internal links resolve. The site uses semantic headings, a skip link and native disclosures. Browser-based accessibility checks and a conformance assessment are pending.</p></section>
+      <section><h2>Report an issue or request an adjustment</h2><p>A contact channel for accessibility issues and learning adjustments is being set up. The formal accessibility statement is awaiting approval.</p></section>
+      <Button href="/contact/">View reporting status</Button>
+    </div>
   )}
 </SiteLayout>
